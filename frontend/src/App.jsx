@@ -63,8 +63,12 @@ export default function App() {
         <Chargement charger={charger} />
         {erreur && (
           <div className="carte" role="alert">
+            <h2>Données indisponibles</h2>
             <p className="message erreur">{erreur}</p>
-            <button className="principal" onClick={charger}>Réessayer</button>
+            <div className="choix">
+              <button className="principal" onClick={charger}>Réessayer</button>
+              <a className="bouton" href="?demo">Essayer avec des données fictives</a>
+            </div>
           </div>
         )}
         {!donnees && !erreur && <p className="vide">Chargement…</p>}

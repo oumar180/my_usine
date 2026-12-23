@@ -5,3 +5,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Les aperçus des pull requests utilisent des données fictives, jamais la vraie base.
+[context.deploy-preview]
+  command = "npm run build:demo"

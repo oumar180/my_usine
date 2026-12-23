@@ -1,6 +1,21 @@
 import { dateLocale, appliquerSaisie } from './calculs';
 
-export const DEMO = import.meta.env.VITE_DEMO === '1';
+// La démo s'ouvre aussi en ajoutant ?demo à l'adresse.
+export const DEMO =
+  import.meta.env.VITE_DEMO === '1' ||
+  (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('demo'));
+
+const DELAI = 12000;
+
+/** Abandonne si la base ne répond pas : l'écran ne doit pas rester bloqué. */
+function limiter(promesse) {
+  let minuteur;
+  const delai = new Promise((_, rejeter) => {
+    minuteur = setTimeout(() => rejeter(new Error('la base de données ne répond pas')), DELAI);
+  });
+  return Promise.race([promesse, delai]).finally(() => clearTimeout(minuteur));
+}
+
 const DEFAUT = { stock_initial: 0, prix_sachet: 10 };
 
 const verifier = ({ data, error }) => {
@@ -17,10 +32,9 @@ async function creerSupabase() {
   return {
     supabase,
     async charger() {
-      const [jours, params] = await Promise.all([
-        lireTousLesJours(supabase),
-        lireParametres(),
-      ]);
+      const [jours, params] = await limiter(
+        Promise.all([lireTousLesJours(supabase), lireParametres()])
+      );
       return { jours, params: { ...DEFAUT, ...params } };
     },
     async enregistrerJours(lignes) {

@@ -27,7 +27,7 @@ npm install
 npm run demo
 ```
 
-L'application est alors sur http://localhost:3000.
+L'application est alors sur http://localhost:3000. Sur un site déjà publié, ajoutez `?demo` à l'adresse.
 
 ## Calculs
 
