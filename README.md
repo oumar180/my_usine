@@ -1,4 +1,4 @@
-# Usine Mouna
+# Gestion d'usine d'eau
 
 Application de gestion d'une usine d'eau en sachets : production, ventes, dépenses, stock et bénéfice, jour par jour.
 

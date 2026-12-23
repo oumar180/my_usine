@@ -40,7 +40,7 @@ export default function App() {
       <header className="entete">
         <div className="marque">
           <FaTint aria-hidden="true" />
-          <h1>Usine Mouna</h1>
+          <h1>Gestion d’usine d’eau</h1>
           {DEMO && <span className="badge">Démo, données fictives</span>}
         </div>
         <nav aria-label="Pages">
