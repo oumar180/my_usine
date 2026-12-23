@@ -1,8 +1,9 @@
 import { dateLocale, appliquerSaisie } from './calculs';
 
-// La démo s'ouvre aussi en ajoutant ?demo à l'adresse.
+// Démo par défaut tant qu'aucune base n'est configurée, ou avec ?demo dans l'adresse.
 export const DEMO =
   import.meta.env.VITE_DEMO === '1' ||
+  !import.meta.env.VITE_SUPABASE_URL ||
   (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('demo'));
 
 const DELAI = 12000;

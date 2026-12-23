@@ -18,16 +18,16 @@ L'interface s'adapte au téléphone.
 
 ## Essayer
 
-Il faut Node.js 22 ou plus récent. Le mode démo utilise des données fictives, sans base de données, et n'enregistre rien.
+Il faut Node.js 22 ou plus récent. Par défaut, l'application s'ouvre avec des données fictives : aucune base n'est nécessaire et rien n'est enregistré.
 
 ```bash
 git clone https://github.com/oumar180/my_usine.git
 cd my_usine/frontend
 npm install
-npm run demo
+npm start
 ```
 
-L'application est alors sur http://localhost:3000. Sur un site déjà publié, ajoutez `?demo` à l'adresse.
+L'application est alors sur http://localhost:3000.
 
 ## Calculs
 
@@ -54,20 +54,17 @@ supabase/
 
 | Commande | Effet |
 |---|---|
-| `npm run demo` | lance l'application avec des données fictives |
-| `npm start` | lance l'application avec la base Supabase |
+| `npm start` | lance l'application, avec des données fictives si aucune base n'est configurée |
 | `npm test` | vérifie les calculs |
 | `npm run build` | produit le site dans `frontend/build` |
 
-Pour utiliser votre propre base, copiez `.env.example` en `.env` et remplissez-le.
+## Utiliser une vraie base
 
-## Sécurité des données
+1. Créez un projet Supabase, puis un compte dans *Authentication > Users*. Désactivez les inscriptions publiques.
+2. Exécutez [`supabase/schema.sql`](supabase/schema.sql) dans *SQL Editor*. Il crée les tables et réserve l'accès aux personnes connectées.
+3. Copiez `frontend/.env.example` en `frontend/.env`, remplissez l'adresse et la clé publique, et mettez `VITE_REQUIRE_LOGIN=1`.
 
-La clé Supabase est visible dans le navigateur, c'est normal. Ce sont les règles d'accès de la base qui protègent les données : sans elles, n'importe qui peut les lire ou les effacer. Pour les réserver aux personnes connectées :
-
-1. Dans Supabase, créez un compte dans *Authentication > Users* et désactivez les inscriptions publiques.
-2. Déployez l'application avec `VITE_REQUIRE_LOGIN=1`.
-3. Exécutez [`supabase/schema.sql`](supabase/schema.sql) dans *SQL Editor*.
+La clé publique de Supabase est visible dans le navigateur, c'est normal. Ce sont les règles d'accès créées à l'étape 2 qui protègent les données.
 
 ## Auteur
 
