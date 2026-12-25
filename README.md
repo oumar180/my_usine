@@ -2,23 +2,25 @@
 
 [![CI](https://github.com/oumar180/my_usine/actions/workflows/ci.yml/badge.svg)](https://github.com/oumar180/my_usine/actions/workflows/ci.yml)
 
-Débit suit l'activité d'une usine d'eau en sachets, jour après jour. Chaque jour, on saisit la production, les ventes et les dépenses. L'application en déduit le stock, le chiffre d'affaires et le bénéfice.
+Débit tracks a plant that produces drinking water in sachets, day after day. Each day you enter production, sales and expenses. The application works out the stock, the revenue and the profit.
 
-![Tableau de bord avec des données fictives](docs/tableau-de-bord.png)
+In French, *débit* means both the flow of water and a debit in accounting. The interface is in French.
 
-## À quoi elle répond
+![Dashboard with fictional data](docs/tableau-de-bord.png)
 
-- **Combien reste-t-il en stock ?** Le stock se calcule tout seul à partir du dernier jour saisi, même après plusieurs jours sans saisie.
-- **La journée est-elle rentable ?** Le tableau de bord affiche le bénéfice du jour et celui du mois.
-- **Produit-on au rythme des ventes ?** Un graphique compare les deux sur les 14 derniers jours saisis.
-- **Et si je me suis trompé ?** Une journée passée se corrige depuis l'historique, et le stock des jours suivants est recalculé.
-- **Comment réutiliser les chiffres ?** L'historique s'exporte en CSV, prêt pour Excel.
+## Questions it answers
 
-L'interface s'adapte au téléphone.
+- **How much is left in stock?** Stock is computed from the last day entered, even after several days without an entry.
+- **Was the day profitable?** The dashboard shows the profit of the day and of the month.
+- **Does production keep pace with sales?** A chart compares the two over the last 14 days entered.
+- **What if I made a mistake?** A past day can be corrected from the history, and the stock of the following days is recomputed.
+- **How can I reuse the figures?** The history exports to CSV, ready for Excel.
 
-## Essayer
+The interface adapts to phones.
 
-Il faut Node.js 22 ou plus récent. Par défaut, l'application s'ouvre avec des données fictives : aucune base n'est nécessaire et rien n'est enregistré.
+## Try it
+
+You need Node.js 22 or later. By default the application opens with fictional data: no database is needed and nothing is saved.
 
 ```bash
 git clone https://github.com/oumar180/my_usine.git
@@ -27,45 +29,45 @@ npm install
 npm start
 ```
 
-L'application est alors sur http://localhost:3000.
+The application then runs on http://localhost:3000.
 
-## Calculs
+## Calculations
 
-| Valeur | Règle |
+| Value | Rule |
 |---|---|
-| Stock | stock du dernier jour saisi + production − ventes |
-| Chiffre d'affaires | ventes × prix du sachet au moment de la saisie |
-| Bénéfice net | chiffre d'affaires − dépenses |
+| Stock | stock of the last day entered + production − sales |
+| Revenue | sales × price of a sachet at the time of entry |
+| Net profit | revenue − expenses |
 
-Changer le prix du sachet ne modifie pas les journées déjà enregistrées.
+Changing the price of a sachet does not alter the days already saved.
 
-## Technique
+## Under the hood
 
-React et Vite pour l'interface, Supabase (PostgreSQL) pour les données, Vitest pour les tests. Le graphique est dessiné en SVG, sans bibliothèque.
+React and Vite for the interface, Supabase (PostgreSQL) for the data, Vitest for the tests. The chart is drawn in SVG, without a library.
 
 ```
 frontend/src/
-  calculs.js      règles de calcul, sans réseau ni affichage
-  donnees.js      accès à Supabase et données de démo
-  components/     écrans de l'application
+  calculs.js      calculation rules, no network and no display
+  donnees.js      Supabase access and demo data
+  components/     application screens
 supabase/
-  schema.sql      tables et règles d'accès
+  schema.sql      tables and access rules
 ```
 
-| Commande | Effet |
+| Command | What it does |
 |---|---|
-| `npm start` | lance l'application, avec des données fictives si aucune base n'est configurée |
-| `npm test` | vérifie les calculs |
-| `npm run build` | produit le site dans `frontend/build` |
+| `npm start` | starts the application, with fictional data if no database is configured |
+| `npm test` | checks the calculations |
+| `npm run build` | builds the site into `frontend/build` |
 
-## Utiliser une vraie base
+## Using a real database
 
-1. Créez un projet Supabase, puis un compte dans *Authentication > Users*. Désactivez les inscriptions publiques.
-2. Exécutez [`supabase/schema.sql`](supabase/schema.sql) dans *SQL Editor*. Il crée les tables et réserve l'accès aux personnes connectées.
-3. Copiez `frontend/.env.example` en `frontend/.env`, remplissez l'adresse et la clé publique, et mettez `VITE_REQUIRE_LOGIN=1`.
+1. Create a Supabase project, then an account in *Authentication > Users*. Disable public sign-ups.
+2. Run [`supabase/schema.sql`](supabase/schema.sql) in the *SQL Editor*. It creates the tables and restricts access to signed-in users.
+3. Copy `frontend/.env.example` to `frontend/.env`, fill in the address and the public key, and set `VITE_REQUIRE_LOGIN=1`.
 
-La clé publique de Supabase est visible dans le navigateur, c'est normal. Ce sont les règles d'accès créées à l'étape 2 qui protègent les données.
+The Supabase public key is visible in the browser, and that is expected. The access rules created in step 2 are what protects the data.
 
-## Auteur
+## Author
 
 [oumar180](https://github.com/oumar180)
