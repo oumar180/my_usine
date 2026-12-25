@@ -1,4 +1,4 @@
--- Gestion d'usine d'eau : structure de la base et règles d'accès.
+-- Débit, suivi d'une usine d'eau : structure de la base et règles d'accès.
 -- À exécuter dans Supabase, menu « SQL Editor ».
 --
 -- ATTENTION : dès que ce script est exécuté, seules les personnes connectées

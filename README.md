@@ -1,8 +1,8 @@
-# Gestion d'usine d'eau
+# Débit
 
 [![CI](https://github.com/oumar180/my_usine/actions/workflows/ci.yml/badge.svg)](https://github.com/oumar180/my_usine/actions/workflows/ci.yml)
 
-Application web pour suivre l'activité d'une usine d'eau en sachets. Chaque jour, on saisit la production, les ventes et les dépenses. L'application en déduit le stock, le chiffre d'affaires et le bénéfice.
+Débit suit l'activité d'une usine d'eau en sachets, jour après jour. Chaque jour, on saisit la production, les ventes et les dépenses. L'application en déduit le stock, le chiffre d'affaires et le bénéfice.
 
 ![Tableau de bord avec des données fictives](docs/tableau-de-bord.png)
 
