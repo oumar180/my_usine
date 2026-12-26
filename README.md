@@ -1,6 +1,6 @@
 # Débit
 
-[![CI](https://github.com/oumar180/my_usine/actions/workflows/ci.yml/badge.svg)](https://github.com/oumar180/my_usine/actions/workflows/ci.yml)
+[![CI](https://github.com/oumar180/Debit/actions/workflows/ci.yml/badge.svg)](https://github.com/oumar180/Debit/actions/workflows/ci.yml)
 
 Débit tracks a plant that produces drinking water in sachets, day after day. Each day you enter production, sales and expenses. The application works out the stock, the revenue and the profit.
 
@@ -23,8 +23,8 @@ The interface adapts to phones.
 You need Node.js 22 or later. By default the application opens with fictional data: no database is needed and nothing is saved.
 
 ```bash
-git clone https://github.com/oumar180/my_usine.git
-cd my_usine/frontend
+git clone https://github.com/oumar180/Debit.git
+cd Debit/frontend
 npm install
 npm start
 ```
